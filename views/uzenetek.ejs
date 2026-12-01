@@ -1,0 +1,37 @@
+<%- include("partials/header") %>
+
+<h1>Beérkezett üzenetek</h1>
+<p>A kapcsolat űrlapon keresztül beküldött üzenetek fordított időrendi sorrendben:</p>
+
+<div class="table-responsive">
+  <table>
+    <thead>
+      <tr>
+        <th>Küldés ideje</th>
+        <th>Feladó neve</th>
+        <th>E-mail cím</th>
+        <th>Tárgy</th>
+        <th>Üzenet</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (uzenetek.length === 0) { %>
+        <tr>
+          <td colspan="5">Még nem érkezett üzenet az adatbázisba.</td>
+        </tr>
+      <% } else { %>
+        <% uzenetek.forEach(u => { %>
+          <tr>
+            <td><%= new Date(u.createdAt).toLocaleString("hu-HU") %></td>
+            <td><%= u.nev %></td>
+            <td><%= u.email %></td>
+            <td><strong><%= u.targy %></strong></td>
+            <td><%= u.uzenet %></td>
+          </tr>
+        <% }) %>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include("partials/footer") %>

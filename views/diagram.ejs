@@ -1,0 +1,42 @@
+<%- include("partials/header") %>
+
+<h1>Statisztikai diagram</h1>
+<p>Az adatbázisban szereplő operettek megoszlása a bemutató színháza szerint (Chart.js):</p>
+
+<div class="chart-box">
+  <canvas id="operettChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const szinhazak = <%- JSON.stringify(szinhazak) %>;
+  const darabszamok = <%- JSON.stringify(darabszamok) %>;
+
+  const ctx = document.getElementById("operettChart").getContext("2d");
+  new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels: szinhazak,
+      datasets: [{
+        label: "Bemutatott operettek száma (db)",
+        data: darabszamok,
+        backgroundColor: "#8b1e3f",
+        borderColor: "#5c1228",
+        borderWidth: 1
+      }]
+    },
+    options: {
+      responsive: true,
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: {
+            stepSize: 1
+          }
+        }
+      }
+    }
+  });
+</script>
+
+<%- include("partials/footer") %>

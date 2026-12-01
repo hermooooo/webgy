@@ -1,0 +1,19 @@
+{
+  "name": "operett-beadando",
+  "version": "1.0.0",
+  "description": "Magyar Operett Adatbazis - Webprogramozas II beadando",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "connect-mongo": "^6.0.0",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-session": "^1.18.1",
+    "mongoose": "^8.9.5"
+  }
+}

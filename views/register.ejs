@@ -1,0 +1,17 @@
+<%- include("partials/header") %>
+
+<h1>Regisztráció</h1>
+
+<form method="POST" action="/register" class="form-card auth-card">
+  <div class="form-group">
+    <label for="username">Felhasználónév:</label>
+    <input type="text" id="username" name="username" placeholder="Legalább 3 karakter" required>
+  </div>
+  <div class="form-group">
+    <label for="password">Jelszó:</label>
+    <input type="password" id="password" name="password" placeholder="Legalább 3 karakter" required>
+  </div>
+  <button type="submit" class="btn btn-primary">Regisztráció</button>
+</form>
+
+<%- include("partials/footer") %>

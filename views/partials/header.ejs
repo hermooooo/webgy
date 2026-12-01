@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magyar Operett Adatbázis</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">
+        <a href="/">OperettArchív</a>
+      </div>
+      <nav class="main-nav">
+        <a href="/">Főoldal</a>
+        <a href="/adatbazis">Adatbázis</a>
+        <a href="/kapcsolat">Kapcsolat</a>
+        <% if (user) { %>
+          <a href="/uzenetek">Üzenetek</a>
+          <a href="/diagram">Diagram</a>
+        <% } %>
+        <% if (user && user.role === "admin") { %>
+          <a href="/crud">CRUD</a>
+        <% } %>
+        <% if (!user) { %>
+          <a href="/login">Bejelentkezés</a>
+          <a href="/register">Regisztráció</a>
+        <% } else { %>
+          <span class="user-badge"><%= user.username %> (<%= user.role %>)</span>
+          <a href="/logout" class="logout-link">Kijelentkezés</a>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <% if (message) { %>
+      <div class="alert-message"><%= message %></div>
+    <% } %>

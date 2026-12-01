@@ -1,0 +1,41 @@
+<%- include("partials/header") %>
+
+<h1>Operett adatbázis</h1>
+<p>
+  Az alábbi táblázat a MongoDB adatbázis három összekapcsolt kollekciójának (<strong>mu</strong>, <strong>kapcsolat</strong>, <strong>alkoto</strong>) adatait jeleníti meg Mongoose ODM segítségével (<%= muvek.length %> mű, <%= alkotokCount %> alkotó, <%= kapcsolatokCount %> kapcsolat).
+</p>
+
+<div class="table-responsive">
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Cím</th>
+        <th>Eredeti cím</th>
+        <th>Bemutató színháza</th>
+        <th>Év</th>
+        <th>Felvonás / Kép</th>
+        <th>Zeneszerző</th>
+        <th>Szövegíró</th>
+        <th>Fordító</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% muvek.forEach(m => { %>
+        <tr>
+          <td><%= m.id %></td>
+          <td><strong><%= m.cim %></strong></td>
+          <td><%= m.eredeti ? m.eredeti : "-" %></td>
+          <td><%= m.szinhaz %></td>
+          <td><%= m.ev ? m.ev : "-" %></td>
+          <td><%= m.felvonas ? m.felvonas : "-" %> / <%= m.kep ? m.kep : "-" %></td>
+          <td><%= m.zene %></td>
+          <td><%= m.szoveg %></td>
+          <td><%= m.forditas %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include("partials/footer") %>

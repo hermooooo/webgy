@@ -1,0 +1,50 @@
+<%- include("partials/header") %>
+
+<section class="hero-section">
+  <div class="hero-text">
+    <h1>A magyar operett világa</h1>
+    <p>
+      Az operett könnyed dallamvilágú, humorral átszőtt, zenés színpadi műfaj.
+      Az 1840-es évek Franciaországában született, ahonnan rövid időn belül – Bécsen keresztül – hazánkba is eljutott, és világhírű magyar zeneszerzők művein keresztül hódította meg a nemzetközi színpadokat.
+    </p>
+    <div class="hero-buttons">
+      <a href="/adatbazis" class="btn btn-primary">Operettek böngészése</a>
+      <a href="/diagram" class="btn btn-secondary">Statisztika megtekintése</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Budapest_Operetta_and_Musical_Theatre.jpg/640px-Budapest_Operetta_and_Musical_Theatre.jpg" alt="Budapesti Operettszínház">
+  </div>
+</section>
+
+<section class="stats-grid">
+  <div class="stat-card">
+    <h3><%= muvekSzama %></h3>
+    <p>Nyilvántartott operett mű</p>
+  </div>
+  <div class="stat-card">
+    <h3><%= alkotokSzama %></h3>
+    <p>Zeneszerző, szövegíró és fordító</p>
+  </div>
+  <div class="stat-card">
+    <h3><%= kapcsolatokSzama %></h3>
+    <p>Rögzített alkotói közreműködés</p>
+  </div>
+</section>
+
+<section class="info-cards">
+  <article class="card">
+    <h2>Kálmán Imre és a bécsi-budapesti aranykor</h2>
+    <p>
+      A <em>Csárdáskirálynő</em> (1915) és a <em>Marica grófnő</em> (1924) a magyar operettirodalom legnagyobb nemzetközi sikerei közé tartoznak, amelyeket a Király Színházban és a Fővárosi Operettszínházban mutattak be először.
+    </p>
+  </article>
+  <article class="card">
+    <h2>Huszka Jenő, Kacsóh Pongrác és Lehár Ferenc</h2>
+    <p>
+      A <em>Bob herceg</em> és a <em>János vitéz</em> megteremtették az önálló magyar daljáték és operett hagyományát, míg Lehár Ferenc <em>A víg özvegy</em> című műve világszerte meghatározta a műfaj fejlődését.
+    </p>
+  </article>
+</section>
+
+<%- include("partials/footer") %>

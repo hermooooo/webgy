@@ -1,0 +1,40 @@
+<%- include("partials/header") %>
+
+<h1>Operett művek kezelése (CRUD)</h1>
+<p><a href="/crud/new" class="btn btn-primary">Új művet hozzáad</a></p>
+
+<div class="table-responsive">
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Cím</th>
+        <th>Eredeti cím</th>
+        <th>Színház</th>
+        <th>Év</th>
+        <th>Felvonás</th>
+        <th>Kép</th>
+        <th>Műveletek</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% muvek.forEach(m => { %>
+        <tr>
+          <td><%= m.id %></td>
+          <td><%= m.cim %></td>
+          <td><%= m.eredeti %></td>
+          <td><%= m.szinhaz %></td>
+          <td><%= m.ev %></td>
+          <td><%= m.felvonas %></td>
+          <td><%= m.kep %></td>
+          <td>
+            <a href="/crud/edit/<%= m._id %>" class="action-link edit">Edit</a>
+            <a href="/crud/delete/<%= m._id %>" class="action-link delete" onclick="return confirm('Biztosan törli ezt a művet?')">Delete</a>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include("partials/footer") %>
